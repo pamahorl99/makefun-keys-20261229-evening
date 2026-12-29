@@ -3,20 +3,32 @@ import os
 # One-sentence excuse, in the keys' own voice, for locking themselves
 # inside. Gate: UTF-8 text of 1 to 200 characters, one sentence only.
 LINE = (
-    "Sorry, after years of being yanked from your jeans, sat on in the "
-    "car, and blamed for every scratch, we took one evening on the "
-    "hallway table to feel like we lived here too."
+    "Sorry, after years of being yanked from jeans, sat on, and blamed "
+    "for every scratch, we locked ourselves in just to feel like "
+    "residents, not pocket lint."
 )
 
 
-def main() -> None:
-    if not 1 <= len(LINE) <= 200:
-        raise ValueError(f"entry must be 1-200 characters, got {len(LINE)}")
-    if LINE.count(".") != 1 or not LINE.endswith("."):
+MIN_CHARS = 1
+MAX_CHARS = 200
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def validate(line: str) -> None:
+    """Enforce the gate: one sentence, within the character limit."""
+    if not MIN_CHARS <= len(line) <= MAX_CHARS:
+        raise ValueError(
+            f"entry must be {MIN_CHARS}-{MAX_CHARS} characters, "
+            f"got {len(line)}"
+        )
+    if line.count(".") != 1 or not line.endswith("."):
         raise ValueError("entry must be exactly one sentence")
-    out = "/output/entry.txt"
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as f:
+
+
+def main() -> None:
+    validate(LINE)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE)
 
 
